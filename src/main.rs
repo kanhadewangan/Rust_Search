@@ -1,5 +1,3 @@
-
-
 fn main(){
     println!("Enter Your File Name Which You Are Searching here");
     let mut file_name = String::new();
@@ -18,6 +16,9 @@ fn main(){
         };
         if file.path().file_name().unwrap_or_default() == file_names {
             println!("Found file: {}", file.path().display());
+        }
+        else if file.path().file_name().unwrap_or_default() != file_names {
+            println!("File Not Found");
         }
       
         
