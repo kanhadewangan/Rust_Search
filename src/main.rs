@@ -38,7 +38,14 @@ fn search_file(file_name: &str, dir_name: &str) {
         };
     }
 
-    // This function checks if a given directory exists. It returns true if the directory exists and false otherwise.
+     check_camel(file_name, dir_name);
+    
+    file_extension(file_name).map(|ext| println!("File extension: {}", ext));
+}
+
+// so i am doing like what if file has camel case or upper case letters so i will convert the file name to lower case and then check if it exists in the directory or not
+fn check_camel(file_name:&str , dir_name: &str) {
+    let file_name_lower = file_name.to_lowercase();
     for entry in walkdir::WalkDir::new(dir_name) {
         let file = match entry {
             Ok(file) => file,
@@ -47,16 +54,19 @@ fn search_file(file_name: &str, dir_name: &str) {
                 continue;
             }
         };
-        if file.path().file_name().unwrap_or_default() == file_name {
+        if file.path().file_name().unwrap_or_default().to_string_lossy().to_lowercase() == file_name_lower {
             println!("Found file: {}", file.path().display());
             println!(
                 "Size: {} bytes",
                 size_of_file(&file.path().to_string_lossy())
             );
-        }
     }
-    file_extension(file_name).map(|ext| println!("File extension: {}", ext));
+    
+    } 
 }
+
+
+
 
 fn dir_exists(dir_name: &str) -> bool {
     if dir_name.trim().is_empty() {
@@ -84,6 +94,9 @@ fn dir_exists(dir_name: &str) -> bool {
     }
     std::path::Path::new(dir_name).is_dir()
 }
+
+
+
 
 fn main() {
     println!(
